@@ -281,7 +281,7 @@ def gini_lift(actual: np.ndarray, predicted: np.ndarray, exposure: np.ndarray) -
     a, e = actual[order], exposure[order]
     cum_exp = np.cumsum(e) / e.sum()
     cum_loss = np.cumsum(a * e) / max(np.sum(a * e), 1e-12)
-    gini = float(1.0 - 2.0 * np.trapz(cum_loss, cum_exp))
+    gini = float(1.0 - 2.0 * np.trapezoid(cum_loss, cum_exp))
     deciles = []
     edges = np.quantile(predicted, np.linspace(0, 1, 11))
     edges[0], edges[-1] = -np.inf, np.inf
