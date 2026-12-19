@@ -1,0 +1,866 @@
+{
+  "retrieved_at_utc": "2026-12-19T23:31:25.047782+00:00",
+  "data": {
+    "pricing_source": "OpenML freMTPL2freq (41214) and freMTPL2sev (41215), French motor third-party liability, historical",
+    "historical_label": "Historical portfolio data, not live UK pricing data",
+    "policies": 678011,
+    "train_policies": 542489,
+    "test_policies": 135522,
+    "total_exposure_years": 358495.4,
+    "total_claims_capped": 36056,
+    "claims_with_amount": 26639,
+    "orphan_claims_no_policy": 195,
+    "frequency_qc": {
+      "dropped": {
+        "duplicate_id": 0,
+        "bad_exposure": 2
+      },
+      "claim_cap_hits": 9
+    },
+    "severity_qc": {
+      "nonpositive_amounts": 0,
+      "claims_with_amount": 26639
+    },
+    "severity_cap_99_5pct": 34376.96,
+    "claims_above_cap": 133,
+    "mean_claim_amount": 2265.51,
+    "median_claim_amount": 1172.0
+  },
+  "live_context": {
+    "source": "https://environment.data.gov.uk/flood-monitoring/id/floods",
+    "current_flood_warnings": 48,
+    "by_severity_level": {
+      "3": 31,
+      "4": 17
+    },
+    "note": "Live UK context only; French historical pricing data is not joined to UK flood geography."
+  },
+  "frequency_model": {
+    "family": "Poisson GLM, log link, exposure offset, IRLS from scratch",
+    "test_deviance": 42905.1,
+    "intercept_only_deviance": 44527.9,
+    "deviance_improvement_pct": 3.64,
+    "train_dispersion": 2.4765,
+    "observed_test_rate": 0.09942,
+    "predicted_test_rate": 0.10079
+  },
+  "severity_model": {
+    "family": "Gamma GLM, log link, amounts capped at 99.5th percentile",
+    "test_deviance": 6312.8,
+    "intercept_only_deviance": 6345.5,
+    "deviance_improvement_pct": 0.52,
+    "train_dispersion": 3.4916
+  },
+  "pure_premium": {
+    "gini": 0.3718,
+    "top_decile_lift": 4.225,
+    "deciles": [
+      {
+        "decile": 1,
+        "policies": 13553,
+        "exposure": 8574.4,
+        "predicted_pure_premium": 73.34,
+        "actual_loss_per_exposure": 70.4
+      },
+      {
+        "decile": 2,
+        "policies": 13552,
+        "exposure": 8448.9,
+        "predicted_pure_premium": 97.17,
+        "actual_loss_per_exposure": 87.53
+      },
+      {
+        "decile": 3,
+        "policies": 13552,
+        "exposure": 8305.9,
+        "predicted_pure_premium": 114.48,
+        "actual_loss_per_exposure": 94.43
+      },
+      {
+        "decile": 4,
+        "policies": 13552,
+        "exposure": 8027.0,
+        "predicted_pure_premium": 131.49,
+        "actual_loss_per_exposure": 96.75
+      },
+      {
+        "decile": 5,
+        "policies": 13552,
+        "exposure": 7715.6,
+        "predicted_pure_premium": 149.01,
+        "actual_loss_per_exposure": 120.75
+      },
+      {
+        "decile": 6,
+        "policies": 13552,
+        "exposure": 7263.8,
+        "predicted_pure_premium": 168.14,
+        "actual_loss_per_exposure": 118.7
+      },
+      {
+        "decile": 7,
+        "policies": 13552,
+        "exposure": 6524.4,
+        "predicted_pure_premium": 190.17,
+        "actual_loss_per_exposure": 156.83
+      },
+      {
+        "decile": 8,
+        "policies": 13552,
+        "exposure": 5972.4,
+        "predicted_pure_premium": 218.78,
+        "actual_loss_per_exposure": 204.0
+      },
+      {
+        "decile": 9,
+        "policies": 13552,
+        "exposure": 5456.3,
+        "predicted_pure_premium": 263.84,
+        "actual_loss_per_exposure": 210.59
+      },
+      {
+        "decile": 10,
+        "policies": 13553,
+        "exposure": 5245.7,
+        "predicted_pure_premium": 456.24,
+        "actual_loss_per_exposure": 692.1
+      }
+    ],
+    "mean_predicted": 170.65,
+    "mean_actual": 163.83
+  },
+  "bayesian_region_credibility": {
+    "prior": {
+      "alpha": 56.429,
+      "beta": 561.06,
+      "prior_mean_rate": 0.10058
+    },
+    "regions": [
+      {
+        "region": "R11",
+        "policies": 69791,
+        "exposure": 30208.6,
+        "observed_rate": 0.13168,
+        "posterior_mean_rate": 0.13112,
+        "credible_interval_95": [
+          0.1271,
+          0.13519
+        ],
+        "shrinkage_weight_on_prior": 0.0182
+      },
+      {
+        "region": "R21",
+        "policies": 3026,
+        "exposure": 1205.8,
+        "observed_rate": 0.13269,
+        "posterior_mean_rate": 0.12249,
+        "credible_interval_95": [
+          0.10671,
+          0.13934
+        ],
+        "shrinkage_weight_on_prior": 0.3175
+      },
+      {
+        "region": "R22",
+        "policies": 7994,
+        "exposure": 3574.4,
+        "observed_rate": 0.12282,
+        "posterior_mean_rate": 0.1198,
+        "credible_interval_95": [
+          0.10948,
+          0.13058
+        ],
+        "shrinkage_weight_on_prior": 0.1357
+      },
+      {
+        "region": "R23",
+        "policies": 8784,
+        "exposure": 3177.7,
+        "observed_rate": 0.09535,
+        "posterior_mean_rate": 0.09614,
+        "credible_interval_95": [
+          0.08645,
+          0.10633
+        ],
+        "shrinkage_weight_on_prior": 0.1501
+      },
+      {
+        "region": "R24",
+        "policies": 160601,
+        "exposure": 102712.9,
+        "observed_rate": 0.08954,
+        "posterior_mean_rate": 0.0896,
+        "credible_interval_95": [
+          0.08778,
+          0.09144
+        ],
+        "shrinkage_weight_on_prior": 0.0054
+      },
+      {
+        "region": "R25",
+        "policies": 10893,
+        "exposure": 6657.9,
+        "observed_rate": 0.09508,
+        "posterior_mean_rate": 0.0955,
+        "credible_interval_95": [
+          0.08851,
+          0.10276
+        ],
+        "shrinkage_weight_on_prior": 0.0777
+      },
+      {
+        "region": "R26",
+        "policies": 10492,
+        "exposure": 5025.4,
+        "observed_rate": 0.10168,
+        "posterior_mean_rate": 0.10157,
+        "credible_interval_95": [
+          0.09339,
+          0.1101
+        ],
+        "shrinkage_weight_on_prior": 0.1004
+      },
+      {
+        "region": "R31",
+        "policies": 27285,
+        "exposure": 11498.0,
+        "observed_rate": 0.10228,
+        "posterior_mean_rate": 0.1022,
+        "credible_interval_95": [
+          0.09657,
+          0.10798
+        ],
+        "shrinkage_weight_on_prior": 0.0465
+      },
+      {
+        "region": "R41",
+        "policies": 12989,
+        "exposure": 8111.8,
+        "observed_rate": 0.07532,
+        "posterior_mean_rate": 0.07696,
+        "credible_interval_95": [
+          0.07123,
+          0.0829
+        ],
+        "shrinkage_weight_on_prior": 0.0647
+      },
+      {
+        "region": "R42",
+        "policies": 2200,
+        "exposure": 1209.1,
+        "observed_rate": 0.11,
+        "posterior_mean_rate": 0.10701,
+        "credible_interval_95": [
+          0.09231,
+          0.12278
+        ],
+        "shrinkage_weight_on_prior": 0.317
+      },
+      {
+        "region": "R43",
+        "policies": 1326,
+        "exposure": 564.0,
+        "observed_rate": 0.10106,
+        "posterior_mean_rate": 0.10082,
+        "credible_interval_95": [
+          0.08312,
+          0.1202
+        ],
+        "shrinkage_weight_on_prior": 0.4987
+      },
+      {
+        "region": "R52",
+        "policies": 38751,
+        "exposure": 21934.0,
+        "observed_rate": 0.09164,
+        "posterior_mean_rate": 0.09186,
+        "credible_interval_95": [
+          0.08794,
+          0.09586
+        ],
+        "shrinkage_weight_on_prior": 0.0249
+      },
+      {
+        "region": "R53",
+        "policies": 42122,
+        "exposure": 27753.5,
+        "observed_rate": 0.09736,
+        "posterior_mean_rate": 0.09742,
+        "credible_interval_95": [
+          0.09382,
+          0.10109
+        ],
+        "shrinkage_weight_on_prior": 0.0198
+      },
+      {
+        "region": "R54",
+        "policies": 19046,
+        "exposure": 11163.4,
+        "observed_rate": 0.08671,
+        "posterior_mean_rate": 0.08738,
+        "credible_interval_95": [
+          0.08211,
+          0.09281
+        ],
+        "shrinkage_weight_on_prior": 0.0479
+      },
+      {
+        "region": "R72",
+        "policies": 31329,
+        "exposure": 14322.2,
+        "observed_rate": 0.09412,
+        "posterior_mean_rate": 0.09436,
+        "credible_interval_95": [
+          0.08949,
+          0.09936
+        ],
+        "shrinkage_weight_on_prior": 0.0377
+      },
+      {
+        "region": "R73",
+        "policies": 17141,
+        "exposure": 7020.1,
+        "observed_rate": 0.098,
+        "posterior_mean_rate": 0.09819,
+        "credible_interval_95": [
+          0.09127,
+          0.10537
+        ],
+        "shrinkage_weight_on_prior": 0.074
+      },
+      {
+        "region": "R74",
+        "policies": 4567,
+        "exposure": 2396.0,
+        "observed_rate": 0.1081,
+        "posterior_mean_rate": 0.10667,
+        "credible_interval_95": [
+          0.09522,
+          0.11876
+        ],
+        "shrinkage_weight_on_prior": 0.1897
+      },
+      {
+        "region": "R82",
+        "policies": 84752,
+        "exposure": 45347.4,
+        "observed_rate": 0.11097,
+        "posterior_mean_rate": 0.11084,
+        "credible_interval_95": [
+          0.10781,
+          0.1139
+        ],
+        "shrinkage_weight_on_prior": 0.0122
+      },
+      {
+        "region": "R83",
+        "policies": 5287,
+        "exposure": 2322.9,
+        "observed_rate": 0.08136,
+        "posterior_mean_rate": 0.0851,
+        "credible_interval_95": [
+          0.07479,
+          0.09607
+        ],
+        "shrinkage_weight_on_prior": 0.1945
+      },
+      {
+        "region": "R91",
+        "policies": 35804,
+        "exposure": 14734.1,
+        "observed_rate": 0.10242,
+        "posterior_mean_rate": 0.10235,
+        "credible_interval_95": [
+          0.09734,
+          0.10748
+        ],
+        "shrinkage_weight_on_prior": 0.0367
+      },
+      {
+        "region": "R93",
+        "policies": 79315,
+        "exposure": 35790.3,
+        "observed_rate": 0.10914,
+        "posterior_mean_rate": 0.109,
+        "credible_interval_95": [
+          0.10564,
+          0.11242
+        ],
+        "shrinkage_weight_on_prior": 0.0154
+      },
+      {
+        "region": "R94",
+        "policies": 4516,
+        "exposure": 1765.9,
+        "observed_rate": 0.13987,
+        "posterior_mean_rate": 0.1304,
+        "credible_interval_95": [
+          0.11613,
+          0.14547
+        ],
+        "shrinkage_weight_on_prior": 0.2411
+      }
+    ],
+    "prior_sensitivity_max_relative_shift": {
+      "prior_strength_x0.5": 0.04113,
+      "prior_strength_x2.0": 0.0576
+    },
+    "posterior_predictive": {
+      "predicted_rate_variance": 0.100755,
+      "observed_rate_variance": 0.000185,
+      "note": "Analytic Poisson-Gamma predictive variance; no simulated data."
+    }
+  },
+  "bayesian_frequency_relativities": [
+    {
+      "factor": "intercept",
+      "relativity": 0.2342,
+      "credible_interval_95": [
+        0.2068,
+        0.2653
+      ]
+    },
+    {
+      "factor": "veh_power",
+      "relativity": 1.1258,
+      "credible_interval_95": [
+        1.0598,
+        1.196
+      ]
+    },
+    {
+      "factor": "veh_age",
+      "relativity": 0.6658,
+      "credible_interval_95": [
+        0.6489,
+        0.6831
+      ]
+    },
+    {
+      "factor": "driv_age_c",
+      "relativity": 1.1257,
+      "credible_interval_95": [
+        1.113,
+        1.1385
+      ]
+    },
+    {
+      "factor": "driv_age_sq",
+      "relativity": 0.9649,
+      "credible_interval_95": [
+        0.9596,
+        0.9701
+      ]
+    },
+    {
+      "factor": "young_driver_spline",
+      "relativity": 3.797,
+      "credible_interval_95": [
+        3.2306,
+        4.4625
+      ]
+    },
+    {
+      "factor": "bonus_malus_c",
+      "relativity": 3.055,
+      "credible_interval_95": [
+        2.9467,
+        3.1673
+      ]
+    },
+    {
+      "factor": "log_density",
+      "relativity": 1.1498,
+      "credible_interval_95": [
+        1.002,
+        1.3195
+      ]
+    },
+    {
+      "factor": "area=B",
+      "relativity": 1.0205,
+      "credible_interval_95": [
+        0.9653,
+        1.0788
+      ]
+    },
+    {
+      "factor": "area=C",
+      "relativity": 1.0133,
+      "credible_interval_95": [
+        0.9427,
+        1.0891
+      ]
+    },
+    {
+      "factor": "area=D",
+      "relativity": 1.0667,
+      "credible_interval_95": [
+        0.9563,
+        1.1899
+      ]
+    },
+    {
+      "factor": "area=E",
+      "relativity": 1.0683,
+      "credible_interval_95": [
+        0.9235,
+        1.2358
+      ]
+    },
+    {
+      "factor": "area=F",
+      "relativity": 1.0147,
+      "credible_interval_95": [
+        0.8303,
+        1.24
+      ]
+    },
+    {
+      "factor": "veh_gas=Regular",
+      "relativity": 1.0633,
+      "credible_interval_95": [
+        1.038,
+        1.0891
+      ]
+    },
+    {
+      "factor": "veh_brand=B10",
+      "relativity": 0.9879,
+      "credible_interval_95": [
+        0.9117,
+        1.0705
+      ]
+    },
+    {
+      "factor": "veh_brand=B11",
+      "relativity": 1.1004,
+      "credible_interval_95": [
+        1.0101,
+        1.1987
+      ]
+    },
+    {
+      "factor": "veh_brand=B12",
+      "relativity": 1.162,
+      "credible_interval_95": [
+        1.1184,
+        1.2074
+      ]
+    },
+    {
+      "factor": "veh_brand=B13",
+      "relativity": 1.0094,
+      "credible_interval_95": [
+        0.922,
+        1.1052
+      ]
+    },
+    {
+      "factor": "veh_brand=B14",
+      "relativity": 0.8939,
+      "credible_interval_95": [
+        0.7552,
+        1.0581
+      ]
+    },
+    {
+      "factor": "veh_brand=B2",
+      "relativity": 0.9938,
+      "credible_interval_95": [
+        0.9611,
+        1.0276
+      ]
+    },
+    {
+      "factor": "veh_brand=B3",
+      "relativity": 0.9873,
+      "credible_interval_95": [
+        0.9411,
+        1.0358
+      ]
+    },
+    {
+      "factor": "veh_brand=B4",
+      "relativity": 0.9769,
+      "credible_interval_95": [
+        0.9155,
+        1.0425
+      ]
+    },
+    {
+      "factor": "veh_brand=B5",
+      "relativity": 1.0607,
+      "credible_interval_95": [
+        1.0046,
+        1.1199
+      ]
+    },
+    {
+      "factor": "veh_brand=B6",
+      "relativity": 0.9411,
+      "credible_interval_95": [
+        0.8843,
+        1.0016
+      ]
+    },
+    {
+      "factor": "region=R21",
+      "relativity": 1.0962,
+      "credible_interval_95": [
+        0.9103,
+        1.3199
+      ]
+    },
+    {
+      "factor": "region=R22",
+      "relativity": 1.0967,
+      "credible_interval_95": [
+        0.9801,
+        1.2272
+      ]
+    },
+    {
+      "factor": "region=R23",
+      "relativity": 0.9511,
+      "credible_interval_95": [
+        0.8324,
+        1.0867
+      ]
+    },
+    {
+      "factor": "region=R24",
+      "relativity": 1.0809,
+      "credible_interval_95": [
+        1.0242,
+        1.1408
+      ]
+    },
+    {
+      "factor": "region=R25",
+      "relativity": 0.9921,
+      "credible_interval_95": [
+        0.8988,
+        1.095
+      ]
+    },
+    {
+      "factor": "region=R26",
+      "relativity": 0.9862,
+      "credible_interval_95": [
+        0.8854,
+        1.0984
+      ]
+    },
+    {
+      "factor": "region=R31",
+      "relativity": 0.9115,
+      "credible_interval_95": [
+        0.8432,
+        0.9854
+      ]
+    },
+    {
+      "factor": "region=R41",
+      "relativity": 0.7872,
+      "credible_interval_95": [
+        0.7123,
+        0.8699
+      ]
+    },
+    {
+      "factor": "region=R42",
+      "relativity": 0.9352,
+      "credible_interval_95": [
+        0.7638,
+        1.1449
+      ]
+    },
+    {
+      "factor": "region=R43",
+      "relativity": 0.9889,
+      "credible_interval_95": [
+        0.745,
+        1.3127
+      ]
+    },
+    {
+      "factor": "region=R52",
+      "relativity": 1.0013,
+      "credible_interval_95": [
+        0.9369,
+        1.0701
+      ]
+    },
+    {
+      "factor": "region=R53",
+      "relativity": 1.1046,
+      "credible_interval_95": [
+        1.0372,
+        1.1764
+      ]
+    },
+    {
+      "factor": "region=R54",
+      "relativity": 0.9704,
+      "credible_interval_95": [
+        0.8916,
+        1.0561
+      ]
+    },
+    {
+      "factor": "region=R72",
+      "relativity": 0.9541,
+      "credible_interval_95": [
+        0.8865,
+        1.0269
+      ]
+    },
+    {
+      "factor": "region=R73",
+      "relativity": 0.8716,
+      "credible_interval_95": [
+        0.7924,
+        0.9587
+      ]
+    },
+    {
+      "factor": "region=R74",
+      "relativity": 1.1777,
+      "credible_interval_95": [
+        1.0175,
+        1.3631
+      ]
+    },
+    {
+      "factor": "region=R82",
+      "relativity": 1.0991,
+      "credible_interval_95": [
+        1.0423,
+        1.159
+      ]
+    },
+    {
+      "factor": "region=R83",
+      "relativity": 0.7554,
+      "credible_interval_95": [
+        0.6408,
+        0.8904
+      ]
+    },
+    {
+      "factor": "region=R91",
+      "relativity": 0.9618,
+      "credible_interval_95": [
+        0.8948,
+        1.0337
+      ]
+    },
+    {
+      "factor": "region=R93",
+      "relativity": 1.0257,
+      "credible_interval_95": [
+        0.9709,
+        1.0835
+      ]
+    },
+    {
+      "factor": "region=R94",
+      "relativity": 1.1257,
+      "credible_interval_95": [
+        0.973,
+        1.3023
+      ]
+    }
+  ],
+  "fairness_audit": {
+    "driver_age_band": [
+      {
+        "slice": "18-25",
+        "policies": 7860,
+        "predicted": 335.76,
+        "actual": 791.79,
+        "actual_over_predicted": 2.358
+      },
+      {
+        "slice": "26-40",
+        "policies": 47270,
+        "predicted": 158.85,
+        "actual": 159.35,
+        "actual_over_predicted": 1.003
+      },
+      {
+        "slice": "41-60",
+        "policies": 59988,
+        "predicted": 162.45,
+        "actual": 129.77,
+        "actual_over_predicted": 0.799
+      },
+      {
+        "slice": "61+",
+        "policies": 20404,
+        "predicted": 170.27,
+        "actual": 97.9,
+        "actual_over_predicted": 0.575
+      }
+    ],
+    "area": [
+      {
+        "slice": "A",
+        "policies": 20816,
+        "predicted": 139.34,
+        "actual": 92.7,
+        "actual_over_predicted": 0.665
+      },
+      {
+        "slice": "B",
+        "policies": 15171,
+        "predicted": 156.0,
+        "actual": 93.76,
+        "actual_over_predicted": 0.601
+      },
+      {
+        "slice": "C",
+        "policies": 38267,
+        "predicted": 149.03,
+        "actual": 204.98,
+        "actual_over_predicted": 1.375
+      },
+      {
+        "slice": "D",
+        "policies": 30272,
+        "predicted": 193.09,
+        "actual": 164.72,
+        "actual_over_predicted": 0.853
+      },
+      {
+        "slice": "E",
+        "policies": 27426,
+        "predicted": 215.52,
+        "actual": 215.28,
+        "actual_over_predicted": 0.999
+      },
+      {
+        "slice": "F",
+        "policies": 3570,
+        "predicted": 198.48,
+        "actual": 131.57,
+        "actual_over_predicted": 0.663
+      }
+    ],
+    "note": "Calibration audit by slice. Driver age is a rating factor in the source portfolio; this audit checks calibration, not legality. No protected characteristic beyond age is present in the data."
+  },
+  "error_analysis": [
+    "Claim counts capped at 4 per policy following standard freMTPL2 practice; cap hits are counted in frequency_qc, not hidden.",
+    "Severity is heavy tailed: mean far above median, so amounts are capped at the 99.5th percentile for the Gamma fit and the cap count is reported; uncapped pure premium would be dominated by a handful of large losses.",
+    "Some severity rows have no matching policy and some policies report claims with no amount row; both counts are reported, nothing is silently joined or dropped.",
+    "Frequency dispersion above 1 would signal overdispersion beyond Poisson; the region credibility layer models that heterogeneity explicitly with partial pooling.",
+    "Historical French portfolio: rating factors, bonus-malus and region do not transfer directly to UK pricing. No Radar, Emblem or UK insurer experience is claimed."
+  ],
+  "limitations": [
+    "Historical data fetched live at run time; retrieval time is not observation time and the portfolio period is not stated in OpenML.",
+    "No premium, price, conversion or demand data, so no price optimisation is attempted.",
+    "Bayesian layer is empirical Bayes credibility plus Laplace approximation, not full MCMC; priors and sensitivity are stated.",
+    "Zero spend by design: public data only, nothing deployed."
+  ]
+}
